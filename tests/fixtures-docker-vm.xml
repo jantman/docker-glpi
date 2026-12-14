@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<REQUEST>
+  <CONTENT>
+    <HARDWARE>
+      <NAME>testhost</NAME>
+    </HARDWARE>
+    <BIOS>
+      <SSN>TEST-SERIAL</SSN>
+    </BIOS>
+    <VERSIONCLIENT>FusionInventory-Agent_v2.6</VERSIONCLIENT>
+    <VIRTUALMACHINES>
+      <IMAGE>example/app:1.2.3</IMAGE>
+      <NAME>app</NAME>
+      <STATUS>running</STATUS>
+      <UUID>c0d2fdb1164b</UUID>
+      <VMTYPE>docker</VMTYPE>
+    </VIRTUALMACHINES>
+    <VIRTUALMACHINES>
+      <IMAGE>example/untagged</IMAGE>
+      <NAME>untagged</NAME>
+      <STATUS>running</STATUS>
+      <UUID>d1e3a0c2275c</UUID>
+      <VMTYPE>docker</VMTYPE>
+    </VIRTUALMACHINES>
+    <VIRTUALMACHINES>
+      <NAME>kvm-guest</NAME>
+      <STATUS>running</STATUS>
+      <UUID>8a1f2e3d-0000-0000-0000-000000000001</UUID>
+      <VMTYPE>libvirt</VMTYPE>
+    </VIRTUALMACHINES>
+  </CONTENT>
+  <DEVICEID>testhost-2026-12-14-00-00-00</DEVICEID>
+  <QUERY>INVENTORY</QUERY>
+</REQUEST>
