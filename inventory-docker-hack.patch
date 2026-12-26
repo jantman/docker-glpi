@@ -1,0 +1,53 @@
+--- a/src/Glpi/Inventory/Inventory.php
++++ b/src/Glpi/Inventory/Inventory.php
+@@ -158,6 +158,41 @@
+     }
+ 
+     /**
++     * jantman Docker hack - copy "image" to "comment" on docker virtualmachines,
++     * and add each running container's image to the softwares inventory with
++     * publisher "docker". Carried by https://github.com/jantman/docker-glpi
++     *
++     * @param mixed $mydata Inventory data, already converted to JSON format
++     *
++     * @return mixed
++     */
++    public function jantmanDockerHack($mydata)
++    {
++        if (!isset($mydata->content->virtualmachines)) {
++            return $mydata;
++        }
++        foreach ($mydata->content->virtualmachines as $myvm) {
++            if (($myvm->vmtype ?? null) !== 'docker' || !isset($myvm->image)) {
++                continue;
++            }
++            $myvm->comment = $myvm->image;
++            if (str_contains($myvm->image, ':')) {
++                $parts = explode(':', $myvm->image, 2);
++                $sw            = new \stdClass();
++                $sw->name      = $parts[0];
++                $sw->version   = $parts[1];
++                $sw->publisher = 'docker';
++                $sw->from      = 'docker';
++                if (!isset($mydata->content->softwares)) {
++                    $mydata->content->softwares = [];
++                }
++                $mydata->content->softwares[] = $sw;
++            }
++        }
++        return $mydata;
++    }
++
++    /**
+      * Set data, and convert them if we're using legacy format
+      *
+      * @param mixed   $data   Inventory data, optional
+@@ -199,6 +234,8 @@
+             $contentdata = json_encode($data, JSON_PRETTY_PRINT);
+         }
+ 
++        $data = $this->jantmanDockerHack($data);
++
+         try {
+             $this->inventory_tmpfile = tempnam(GLPI_INVENTORY_DIR, $tempnam_ext);
+         } catch (FilesystemException $e) {
